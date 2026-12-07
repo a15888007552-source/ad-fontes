@@ -1,0 +1,112 @@
+/* Ad Fontes · 溯源 — 羊皮纸书卷浸染与液态晶透样式（严格保留原本版式、衬线字、2px/3px 直角微倒角与细朱线） */
+
+/* 极克制的古纸边角微润，不加条纹与色块 */
+body.af-lg-scroll {
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--gold) 4.5%, transparent), transparent 64%),
+    radial-gradient(110% 85% at 50% 100%, color-mix(in srgb, var(--rubric) 3.5%, transparent), transparent 68%);
+}
+
+/* 卡片保留原版 3px 书页微倒角与 1px 细朱/金线；仅在内层铺设指针追随的宣纸水墨浸染 */
+body.af-lg-scroll .mod {
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color .28s ease, transform .28s cubic-bezier(.22,1,.36,1), box-shadow .32s ease;
+}
+
+body.af-lg-scroll .mod > *:not(.af-scroll-soak):not(.af-ink-ripple) {
+  position: relative;
+  z-index: 1;
+}
+
+.af-scroll-soak {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background:
+    radial-gradient(
+      340px 220px at var(--af-mx, 50%) var(--af-my, 50%),
+      color-mix(in srgb, var(--gold) 9%, transparent) 0%,
+      color-mix(in srgb, var(--rubric) 4.5%, transparent) 42%,
+      transparent 76%
+    ),
+    linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--rubric) 2.5%, transparent),
+      transparent 55%,
+      color-mix(in srgb, var(--gold) 3.5%, transparent)
+    );
+  transition: opacity .42s cubic-bezier(.22,1,.36,1);
+}
+
+body.af-lg-scroll a.mod:hover .af-scroll-soak,
+body.af-lg-scroll a.mod:focus-visible .af-scroll-soak {
+  opacity: 1;
+}
+
+body.af-lg-scroll a.mod:hover {
+  box-shadow:
+    0 10px 26px -14px var(--shadow),
+    inset 0 0 0 1px color-mix(in srgb, var(--rubric) 16%, transparent);
+}
+
+/* 点击卡片时的宣纸滴墨微涟漪 */
+.af-ink-ripple {
+  position: absolute;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rubric) 18%, transparent) 0%,
+    color-mix(in srgb, var(--gold) 12%, transparent) 52%,
+    transparent 74%
+  );
+  transform: scale(0.4);
+  opacity: 0.9;
+  animation: af-ink-bloom .72s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes af-ink-bloom {
+  0% { transform: scale(0.4); opacity: 0.9; }
+  100% { transform: scale(26); opacity: 0; }
+}
+
+/* 保留原版右上角方印 2px 外观；叠加 WebGL2 透明玻璃时维持字色与清晰度 */
+body.af-lg-scroll .auth-corner,
+body.af-lg-scroll .toggle {
+  z-index: 1300;
+}
+
+body.af-lg-scroll .auth-corner:hover,
+body.af-lg-scroll .toggle:hover {
+  color: var(--rubric);
+}
+
+/* 底部引用细节展开时微晕渐现 */
+body.af-lg-scroll .cite[open] .body {
+  animation: af-cite-soak .36s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes af-cite-soak {
+  from { opacity: 0; filter: blur(2px); transform: translateY(3px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-scroll-soak,
+  .af-ink-ripple,
+  body.af-lg-scroll .cite[open] .body {
+    animation: none !important;
+    transition: none !important;
+  }
+}
